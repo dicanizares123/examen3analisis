@@ -1,0 +1,58 @@
+name: Deploy to GitHub Pages
+
+# Ejecutar el workflow cuando hay push a la rama main
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+# Permisos necesarios
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      # 1. Checkout del código usando el token personalizado
+      - name: Checkout código
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          fetch-depth: 0
+      
+      # 2. Configurar información del commit
+      - name: Configurar Git
+        run: |
+          git config --global user.name "GitHub Actions Bot"
+          git config --global user.email "actions@github.com"
+      
+      # 3. Crear archivo de información de deploy
+      - name: Crear info de deploy
+        run: |
+          echo "Deployed at: $(date)" > deploy-info.txt
+          echo "Commit: ${{ github.sha }}" >> deploy-info.txt
+          echo "Branch: ${{ github.ref }}" >> deploy-info.txt
+          echo "Using: Personal Access Token" >> deploy-info.txt
+      
+      # 4. Deploy a GitHub Pages usando token personalizado
+      - name: Deploy a GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          publish_dir: ./
+          publish_branch: gh-pages
+          user_name: 'github-actions[bot]'
+          user_email: 'github-actions[bot]@users.noreply.github.com'
+          commit_message: '🚀 Deploy: ${{ github.event.head_commit.message }}'
+      
+      # 5. Mostrar información del deploy
+      - name: Información del Deploy
+        run: |
+          echo "✅ Deploy completado exitosamente"
+          echo "🌐 El sitio estará disponible en: https://<tu-usuario>.github.io/<tu-repositorio>/"
+          echo "📝 Token usado: PERSONAL_ACCESS_TOKEN (Custom)"
+          echo "🎯 Commit: ${{ github.sha }}"
