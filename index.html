@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploy con GitHub Actions - Examen 3 Análisis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Deploy con GitHub Actions y Pages</h1>
+            <p class="subtitle">Implementación usando Personal Access Token</p>
+        </header>
+
+        <main>
+            <section class="info-card">
+                <h2>📋 Información del Proyecto</h2>
+                <ul>
+                    <li><strong>Objetivo:</strong> Publicar sitio web en GitHub Pages usando token personalizado</li>
+                    <li><strong>Tecnología:</strong> GitHub Actions + Personal Access Token</li>
+                    <li><strong>Fecha de Deploy:</strong> <span id="deploy-date"></span></li>
+                    <li><strong>Estado:</strong> <span class="status">✅ Activo</span></li>
+                </ul>
+            </section>
+
+            <section class="info-card">
+                <h2>🔧 Características Implementadas</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <span class="icon">🔐</span>
+                        <h3>Token Seguro</h3>
+                        <p>Uso de Personal Access Token almacenado en GitHub Secrets</p>
+                    </div>
+                    <div class="feature">
+                        <span class="icon">⚡</span>
+                        <h3>Deploy Automático</h3>
+                        <p>Despliegue automático con cada push a la rama principal</p>
+                    </div>
+                    <div class="feature">
+                        <span class="icon">📦</span>
+                        <h3>GitHub Actions</h3>
+                        <p>Workflow configurado para CI/CD completo</p>
+                    </div>
+                    <div class="feature">
+                        <span class="icon">🌐</span>
+                        <h3>GitHub Pages</h3>
+                        <p>Hosting gratuito y confiable en GitHub</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-card">
+                <h2>📊 Estadísticas</h2>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="visit-counter">1</span>
+                        <span class="stat-label">Visitas</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Uptime</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">A+</span>
+                        <span class="stat-label">Seguridad</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-card interactive">
+                <h2>🎨 Zona Interactiva</h2>
+                <p>Haz clic en el botón para cambiar el tema:</p>
+                <button id="theme-toggle" class="btn">Cambiar Tema 🌓</button>
+                <p class="counter-text">Has hecho <span id="click-counter">0</span> clics</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 - Examen 3 Análisis de Sistemas | Desplegado con GitHub Actions</p>
+            <p class="footer-link">
+                <a href="https://github.com" target="_blank">Ver en GitHub</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

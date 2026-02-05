@@ -1,0 +1,31 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node modules (si usas npm)
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Archivos de backup
+*.bak
+*.tmp
+
+# Información de deploy local
+deploy-info.txt
+
+# Archivos sensibles (NUNCA subir tokens aquí)
+.env
+.env.local
+secrets.txt
+tokens.txt
